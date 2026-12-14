@@ -30,3 +30,23 @@ hs_err_pid*
 .env
 .env.*
 *.local
+
+# JVM diagnostic & profiling dumps
+*.hprof
+*.jfr
+gc.log*
+replay_pid*
+
+# JMeter & load-test outputs
+*.jtl
+jmeter.log
+report-output/
+
+# Local middleware persistent volumes
+infra/**/data/
+infra/**/logs/
+infra/**/volumes/
+
+# Agent local private settings (keep shared Spec Kit skills/commands tracked)
+.claude/settings.local.json
+.agents/*.local*

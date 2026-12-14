@@ -41,20 +41,43 @@ flowchart LR
 
 ```text
 java-senior-roadmap/
-├── README.md                        # 8 大阶段总看板与打卡指南
+├── README.md                        # 8 大阶段总看板、打卡与 SDD 工作流指南
 ├── schedule/
 │   └── java_study_schedule.md       # 33 周完整每日打卡课表（含 231 天细化安排）
-└── notes/                           # 按 8 大阶段沉淀源码剖析、架构图与实操复盘
-    ├── README.md
-    ├── 01-java-advanced/README.md
-    ├── 02-storage/README.md
-    ├── 03-frameworks/README.md
-    ├── 04-cache-search/README.md
-    ├── 05-microservices/README.md
-    ├── 06-mq/README.md
-    ├── 07-devops/README.md
-    └── 08-ecommerce-project/README.md
+├── notes/                           # 按 8 大阶段沉淀源码剖析、架构图与实操复盘
+│   ├── README.md
+│   ├── 01-java-advanced/README.md
+│   ├── 02-storage/README.md
+│   ├── 03-frameworks/README.md
+│   ├── 04-cache-search/README.md
+│   ├── 05-microservices/README.md
+│   ├── 06-mq/README.md
+│   ├── 07-devops/README.md
+│   └── 08-ecommerce-project/README.md
+├── .specify/                        # GitHub Spec Kit 基础设施、模板与项目宪章
+│   └── memory/constitution.md       # 本仓库工程规范与 SDD 宪章
+├── .agents/skills/                  # Antigravity Spec Kit 技能集（/speckit-*）
+├── .claude/skills/                  # Claude Code Spec Kit 技能集（/speckit-*）
+├── specs/                           # 特性规格目录（NNN-<week-or-topic>/）
+│   └── README.md                    # SDD 规格索引与命名说明
+├── labs/                            # (按阶段随做随建) 阶段一～七实验工程与手写框架
+├── infra/                           # (按需编排) 中间件 Docker Compose 栈
+└── projects/ecommerce/              # (阶段八创建) 仿淘宝分布式电商实战工程
 ```
+
+---
+
+## Spec-Driven Development（Spec Kit）工作流
+
+本项目引入 **GitHub Spec Kit** 规范工程代码、手写框架、容器编排与阶段八项目实战（详见 [项目宪章](.specify/memory/constitution.md) 与 [规格索引](specs/README.md)）：
+
+- **分级适用**：独立实验工程、手写框架（IoC/MVC/MyBatis/Tomcat）、`infra/` 容器编排与 `projects/ecommerce/` 微服务走完整 `Constitution → Specify → Plan → Tasks → Implement` 流程；纯学习笔记（`notes/`）与课表打卡（`schedule/`）可直接提交。
+- **常用命令**：
+  1. `/speckit-specify` — 在 `specs/NNN-<short-name>/` 生成关联阶段、周次与 Weekly Issue 的 `spec.md`
+  2. `/speckit-clarify` *(可选)* — 澄清架构、端口与边界条件
+  3. `/speckit-plan` — 制定技术方案并通过宪章 7 项 Gate 检查
+  4. `/speckit-tasks` — 拆解可执行任务清单 `tasks.md`
+  5. `/speckit-implement` — 落地代码、JUnit 5 测试与可复现验证，同步更新 `notes/`
 
 ---
 
